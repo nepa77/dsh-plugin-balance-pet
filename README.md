@@ -250,7 +250,7 @@ dsh plugin --profile desktop add /path/to/dsh-plugin-balance-pet
 
 | 改动 | 版本位 |
 |---|---|
-| 修 bug、清理、只改文档 | PATCH（`0.4.6`） |
+| 修 bug、清理、只改文档 | PATCH（`0.4.7`） |
 | 新菜单项、新设置、新素材 | MINOR（`0.5.0`） |
 | 改变了插件的**行为**且用户需要知道 | MINOR，并在 README 里加一节 |
 

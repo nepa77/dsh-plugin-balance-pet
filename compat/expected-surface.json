@@ -2,14 +2,14 @@
   "$comment": [
     "The dependency surface dsh-plugin-balance-pet relies on, recorded so a DSH upgrade is a checklist rather than an investigation.",
     "Re-collect with the cordis_inspect_query calls named per entry, then diff against this file. `GET /dsh-plugin-balance-pet/doctor` reports the live verdict for every Host entry.",
-    "Recorded against: DSH desktop profile, Harness 0.2.2-rc.3, plugin 0.4.5, 2026-11-16. See verifiedAgainst for what each re-collection found."
+    "Recorded against: DSH desktop profile, Harness 0.2.2-rc.5, plugin 0.4.6, 2026-12-06. See verifiedAgainst for what each re-collection found."
   ],
   "adaptedFor": {
     "product": "DeepSeek Harness",
-    "version": "0.2.2-rc.3",
+    "version": "0.2.2-rc.5",
     "profile": "desktop",
-    "pluginVersion": "0.4.5",
-    "collectedAt": "2026-11-16"
+    "pluginVersion": "0.4.6",
+    "collectedAt": "2026-12-06"
   },
   "verifiedAgainst": [
     {
@@ -29,6 +29,12 @@
       "plugin": "0.4.5",
       "on": "2026-11-16",
       "result": "read every installed upgrade guide from v0.2.1-rc.2 through v0.2.2-rc.1. TWO items touch this plugin, both now applied: (a) v0.2.2-rc.1 window-drag-regions — macOS Desktop no longer auto-excludes arbitrary interactive controls, so the pet, menu, dialog and dialog scrim each declare data-window-drag-exclude; (b) v0.2.1-rc.2 node-24 — engines.node is now >=24.9 and CI runs Node 24 instead of 20 and 22. No other seam changed: deepseekAccount keeps its name and parameters (account-remote-provider), and css-anchored-menus plus context-menu-target do not apply because this plugin imports neither client-ui-primitives nor the context-menu package. New and unused: the Client Builtin provider now documents the dynamic-half globals (ctx, React, host.call, styles.insert, tagged console); this plugin still loads through window.__ModuleLoader__ and requires only react. shell.overlay and sidebar.footer.action gained useContextMenu in standardProps, which this plugin does not call."
+    },
+    {
+      "harness": "0.2.2-rc.5",
+      "plugin": "0.4.6",
+      "on": "2026-12-06",
+      "result": "the window from v0.2.2-rc.3 to v0.2.2-rc.5 has exactly two guides and neither applies: deepseek-refusal-code (model stream refusal code, unused here) and web-search-deepseek-model-default (web.searchProvider composition, unused here). NO code change. Seams re-collected from the compact service directory: deepseekAccount.getBalance keeps its exact signature (the bonus methods were replaced by getNotifications / getNotificationContent / reportNotificationEvent, none used here); webServer.register now accepts WebRoute | WebResourceRoute, and this plugin's {kind:'exact'} WebRoute still answers on all six routes; renderIndex / collectIndexInjections take a Peer, which this plugin never calls. sidebar.footer.action keeps its registration contract and this plugin's occupant is active. FUNCTIONAL CHECK PASSED: 81 offline assertions, 31 live checks, plus manual probes — all eight webp assets return 200 image/webp with the shipped sizes, all four JSON routes return 403 without the x-dsh-plugin-balance-pet header, traversal and unknown-file requests return 404, and two forced refreshes left rev and cents unchanged, which is the documented contract (rev advances only when the money moves, so an unchanged poll cannot replay a deduction)."
     }
   ],
   "host": {
