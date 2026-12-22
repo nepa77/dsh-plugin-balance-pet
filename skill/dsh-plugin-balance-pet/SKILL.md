@@ -8,7 +8,7 @@ description: 当 DSH 余额桌宠出问题，或 DeepSeek Harness 升级之后�
 Harness 网页界面里的一只常驻余额桌宠。宿主半边负责读余额；浏览器半边负责画桌宠，
 并且掌握全部设置面板——也就是桌宠的右键菜单。
 
-**版本 0.4.6。** 本包与其他 bundle 不共享任何代码，所以升级只会影响
+**版本 0.4.7。** 本包与其他 bundle 不共享任何代码，所以升级只会影响
 `compat/expected-surface.json` 里列出的那些接口面。
 
 ## 收到任何问题报告时的第一步
@@ -154,8 +154,12 @@ cordis_inspect_query { platform: 'client', provider: 'Slots', method: 'listSubTr
 `data-window-drag` 行内的控件；桌宠、菜单、对话框和对话框遮罩各自声明了这个属性，否则它们盖住
 可拖动页头时，点击会被当成拖动窗口而不是操作插件。Windows 和普通 Web 不受影响。
 
-**`engines.node` 是 `>=24.9`。** DSH 从 0.2.1-rc.2 起不再支持 Node 22；本插件只在 DSH 里运行，
-所以 CI 也只跑 Node 24。
+**`engines.node` 是 `^24.22.3 || >=26.13.1`。** DSH 从 0.2.3-alpha.1 起要求这个范围；本插件只在 DSH 里运行，
+所以 CI 也只跑 Node 24.22.3。
+
+**每条 `webServer.register` 必须带 `auth: 'anonymous'`。** 从 Harness 0.3.0 起路由默认 `required`，
+不声明 `auth` 会让所有路由返回 401 `unauthorized`。本插件五条路由都是公开的旧路由，按指南显式声明匿名——
+仍然由 `x-dsh-plugin-balance-pet` 自定义头和 Connection 的来源检查把关。
 
 `LAYOUT` 跟随每张素材自己的宽高比：盒子是素材本身加上 `0.09 · side` 的震动余量，
 所以 1:1 的素材会得到一个更窄的盒子，而不是被拉伸。改了那个余量就要同步更新几何测试。

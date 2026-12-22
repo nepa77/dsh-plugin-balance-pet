@@ -250,7 +250,7 @@ dsh plugin --profile desktop add /path/to/dsh-plugin-balance-pet
 
 | 改动 | 版本位 |
 |---|---|
-| 修 bug、清理、只改文档 | PATCH（`0.4.7`） |
+| 修 bug、清理、只改文档 | PATCH（`0.4.8`） |
 | 新菜单项、新设置、新素材 | MINOR（`0.5.0`） |
 | 改变了插件的**行为**且用户需要知道 | MINOR，并在 README 里加一节 |
 
@@ -313,7 +313,9 @@ THIRD-PARTY-NOTICES.md  角色素材的来源、上游条款与 blob id
   的必然结果。
 - 在 macOS Desktop 上，桌宠、菜单、对话框和遮罩都带 `data-window-drag-exclude`：从 Harness 0.2.2-rc.1
   开始，浮层必须自己声明窗口区域，否则盖住可拖动页头时点击会变成拖动窗口。Windows 与普通 Web 不受影响。
-- 需要 **Node.js 24.9+**：DSH 从 0.2.1-rc.2 起不再支持 Node 22，而本插件只在 DSH 里运行。
+- 需要 **Node.js `^24.22.3 || >=26.13.1`**：这是 DSH 0.2.3-alpha.1 起的要求，而本插件只在 DSH 里运行。
+- 所有路由显式声明 `auth: 'anonymous'`：Harness 0.3.0 起 `webServer.register` 默认 `required`。
+  本插件仍由自己的 `x-dsh-plugin-balance-pet` 请求头（跨源页面设不了自定义头）与 Connection 的来源检查把关。
 - 在**宽构图**素材上，`小` / `中` 尺寸时平板读数偏小；蓝色大肥鱼的 1024² 素材平板大得多，
   所以即使 `中` 也清晰可读。
 - **没有「退出」菜单项**：插件无法退出 DSH。

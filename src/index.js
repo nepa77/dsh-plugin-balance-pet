@@ -50,8 +50,8 @@ const path = require('node:path')
 
 const PACKAGE_NAME = 'dsh-plugin-balance-pet'
 const ROUTE_PREFIX = '/dsh-plugin-balance-pet'
-const VERSION = '0.4.6'
-const ADAPTED_FOR = 'DSH desktop, Harness 0.2.2-rc.5'
+const VERSION = '0.4.7'
+const ADAPTED_FOR = 'DSH desktop, Harness 0.3.0-rc.4'
 
 /**
  * A custom header cannot be set by a cross-origin page without a CORS preflight,
@@ -787,6 +787,11 @@ function registerRoutes(ctx, state) {
         ctx.effect(() =>
           webServer.register({
             kind: 'exact',
+            // Harness 0.3.0: WebServer routes declare their admission; the default is
+            // 'required'. These were public before that change, so they are declared
+            // anonymous explicitly — the plugin's own x-dsh-plugin-balance-pet header
+            // guard, the loopback listener and Connection's origin check are the gate.
+            auth: 'anonymous',
             path: `${ROUTE_PREFIX}/doctor`,
             handler: guarded((request, response) => {
               sendJson(response, 200, buildDoctorReport(ctx, state))
@@ -801,6 +806,11 @@ function registerRoutes(ctx, state) {
         ctx.effect(() =>
           webServer.register({
             kind: 'exact',
+            // Harness 0.3.0: WebServer routes declare their admission; the default is
+            // 'required'. These were public before that change, so they are declared
+            // anonymous explicitly — the plugin's own x-dsh-plugin-balance-pet header
+            // guard, the loopback listener and Connection's origin check are the gate.
+            auth: 'anonymous',
             path: `${ROUTE_PREFIX}/state`,
             handler: guarded(async (request, response) => {
               if (!requireHeader(request, response)) return
@@ -850,6 +860,11 @@ function registerRoutes(ctx, state) {
         ctx.effect(() =>
           webServer.register({
             kind: 'exact',
+            // Harness 0.3.0: WebServer routes declare their admission; the default is
+            // 'required'. These were public before that change, so they are declared
+            // anonymous explicitly — the plugin's own x-dsh-plugin-balance-pet header
+            // guard, the loopback listener and Connection's origin check are the gate.
+            auth: 'anonymous',
             path: `${ROUTE_PREFIX}/refresh`,
             handler: guarded(async (request, response) => {
               if (!requireHeader(request, response)) return
@@ -874,6 +889,11 @@ function registerRoutes(ctx, state) {
         ctx.effect(() =>
           webServer.register({
             kind: 'exact',
+            // Harness 0.3.0: WebServer routes declare their admission; the default is
+            // 'required'. These were public before that change, so they are declared
+            // anonymous explicitly — the plugin's own x-dsh-plugin-balance-pet header
+            // guard, the loopback listener and Connection's origin check are the gate.
+            auth: 'anonymous',
             path: `${ROUTE_PREFIX}/apikey`,
             handler: guarded(async (request, response) => {
               if (!requireHeader(request, response)) return
@@ -914,6 +934,11 @@ function registerRoutes(ctx, state) {
         ctx.effect(() =>
           webServer.register({
             kind: 'exact',
+            // Harness 0.3.0: WebServer routes declare their admission; the default is
+            // 'required'. These were public before that change, so they are declared
+            // anonymous explicitly — the plugin's own x-dsh-plugin-balance-pet header
+            // guard, the loopback listener and Connection's origin check are the gate.
+            auth: 'anonymous',
             path: `${ROUTE_PREFIX}/asset`,
             handler: guarded((request, response) => serveAsset(state, request, response)),
           }),

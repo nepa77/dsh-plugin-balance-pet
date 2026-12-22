@@ -889,11 +889,19 @@ async function withTempHome(body) {
 
 group('Host · live route integration')
 
-test('apply() registers every route', () => {
+test('apply() registers every route, each declaring anonymous admission', () => {
   const fake = createFakeHost(() => ({ status: 'failed' }))
   host.apply(fake.ctx)
   for (const routePath of Object.values(ROUTES)) {
     assert.ok(fake.routes.has(routePath), `${routePath} must be registered`)
+    // Harness 0.3.0: an omitted auth means 'required' and every route answers 401.
+    // These are the plugin's pre-0.3.0 public routes, so they declare anonymous; the
+    // x-dsh-plugin-balance-pet header remains the gate on the JSON ones.
+    assert.equal(
+      fake.routes.get(routePath).auth,
+      'anonymous',
+      `${routePath} must declare auth: 'anonymous'`,
+    )
   }
 })
 
