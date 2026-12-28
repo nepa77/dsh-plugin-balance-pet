@@ -50,8 +50,8 @@ const path = require('node:path')
 
 const PACKAGE_NAME = 'dsh-plugin-balance-pet'
 const ROUTE_PREFIX = '/dsh-plugin-balance-pet'
-const VERSION = '0.4.7'
-const ADAPTED_FOR = 'DSH desktop, Harness 0.3.0-rc.4'
+const VERSION = '0.4.8'
+const ADAPTED_FOR = 'DSH desktop, Harness 0.4.0-rc.1'
 
 /**
  * A custom header cannot be set by a cross-origin page without a CORS preflight,

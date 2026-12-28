@@ -2,14 +2,14 @@
   "$comment": [
     "The dependency surface dsh-plugin-balance-pet relies on, recorded so a DSH upgrade is a checklist rather than an investigation.",
     "Re-collect with the cordis_inspect_query calls named per entry, then diff against this file. `GET /dsh-plugin-balance-pet/doctor` reports the live verdict for every Host entry.",
-    "Recorded against: DSH desktop profile, Harness 0.3.0-rc.4, plugin 0.4.7, 2026-12-22. See verifiedAgainst for what each re-collection found."
+    "Recorded against: DSH desktop profile, Harness 0.4.0-rc.1, plugin 0.4.8, 2026-12-28. See verifiedAgainst for what each re-collection found."
   ],
   "adaptedFor": {
     "product": "DeepSeek Harness",
-    "version": "0.3.0-rc.4",
+    "version": "0.4.0-rc.1",
     "profile": "desktop",
-    "pluginVersion": "0.4.7",
-    "collectedAt": "2026-12-22"
+    "pluginVersion": "0.4.8",
+    "collectedAt": "2026-12-28"
   },
   "verifiedAgainst": [
     {
@@ -41,6 +41,12 @@
       "plugin": "0.4.7",
       "on": "2026-12-22",
       "result": "read the guides for v0.2.2-rc.5 -> v0.3.0-rc.4 (v0.2.2-rc.5, v0.2.3-alpha.1..4, v0.3.0-alpha.1, v0.3.0-rc.1, v0.3.0-rc.2). BREAKING, found by probing: the doctor route answered 401 'unauthorized'. Cause: v0.2.2-rc.2 connection-page-peer — WebServer.register gained auth ('anonymous' | 'required' | 'deny' | sync selector), default required; previously public routes must declare themselves anonymous. FIX: all five register calls now pass auth: 'anonymous' (state, refresh, apikey, doctor, asset), restoring the pre-0.3.0 public model, which is still gated by the x-dsh-plugin-balance-pet custom header and by Connection's origin check (which the guide says applies to anonymous routes too). ALSO APPLIED: v0.2.3-alpha.1 node-24-22-3 — engines.node is now ^24.22.3 || >=26.13.1 and CI runs Node 24.22.3. REVIEWED, NO CHANGE NEEDED: v0.2.3-alpha.2 react-19-client-runtime (the client only uses createElement, useEffect, useRef, useState, Fragment — no ReactDOM.render / findDOMNode / string refs / legacy context / defaultProps on function components); list-item-roots (a [data-slot-item] display:contents wrapper was added; this plugin's CSS and DOM queries do not use data-slot selectors or slot sibling relationships); responsive-standard-props and theme-standard-prop (new standard props the component never reads); client-packages-dynamic-plugins (ui-slots / ui-primitives / ui-dockkit became immediately dynamic packages; this plugin requires only react). Everything else in those releases concerns Forge, CUA, Office, Session, subagent, terminal, web search or model plumbing and does not touch this plugin."
+    },
+    {
+      "harness": "0.4.0-rc.1",
+      "plugin": "0.4.8",
+      "on": "2026-12-28",
+      "result": "read the guides for v0.3.0-rc.4 -> v0.4.0-rc.1 (v0.3.0-rc.4, v0.4.0-alpha.1, v0.4.0-alpha.2, v0.4.0-alpha.3; Cordis 4.2.1 -> 4.3.0). NO code change: the plugin already runs on the new build (doctor 200, ok true, sprite true). Reviewed and inapplicable: cordis-associate-colon (this plugin's service keys are plain names — deepseekAccount, webServer, locale, slots — never dotted associated keys), cordis-event-options (no ctx.on / ctx.once calls), cordis-std-timer (no ctx.timer / ctx.timeout / ctx.interval; JS setTimeout is used directly), transcript-width-variables (the plugin does not render in the chat body and uses neither --dsh-chat-content-width nor --dsh-composer-card-max-width). The remaining items concern Agent / Session / Forge / CUA / Office / workspace / model plumbing. Re-read the webServer WebRoute source: kind / path / handler(req, res, peer?) / auth? are unchanged (auth still optional, default required; this plugin still passes auth: 'anonymous' on all five)."
     }
   ],
   "host": {
